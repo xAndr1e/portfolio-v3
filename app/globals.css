@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Theme tokens: channel values so each theme swaps with one attribute. */
+:root[data-theme="dark"]{--bg:5 8 18;--surface:12 16 30;--fg:235 237 245;--muted:148 155 175;--line:34 40 58;--accent:129 140 248}
+:root[data-theme="light"]{--bg:250 250 248;--surface:255 255 255;--fg:15 18 28;--muted:100 106 122;--line:226 228 234;--accent:49 58 140}
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: rgb(var(--bg));
+  --color-surface: rgb(var(--surface));
+  --color-fg: rgb(var(--fg));
+  --color-muted: rgb(var(--muted));
+  --color-line: rgb(var(--line));
+  --color-accent: rgb(var(--accent));
+  --container-page: 46rem;
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee { to { transform: translateX(-50%); } }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* v4 no longer sets a default border color */
+*, ::after, ::before { border-color: rgb(var(--line)); }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:rgb(var(--bg));color:rgb(var(--fg));-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+*{transition-property:background-color,border-color,color;transition-duration:.2s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.animate-marquee{animation:none}}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
