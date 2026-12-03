@@ -22,7 +22,7 @@ export default function Projects() {
               <p className="text-sm text-muted">{p.description}</p>
               <ul className="flex flex-wrap gap-1.5">{p.tech.map((t) => <li key={t} className="rounded border border-line px-2 py-0.5 text-xs text-muted">{t}</li>)}</ul>
               <div className="mt-auto flex gap-2 pt-1 text-sm">
-                {p.live && <a href={p.live} className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-bg"><ExternalLink size={14} /> Live site</a>}
+                {p.live && <a href={p.live} className="inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-black in-data-[theme=light]:bg-black in-data-[theme=light]:text-white"><ExternalLink size={14} /> Live site</a>}
                 {p.repo && <a href={p.repo} className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 hover:border-accent"><FaGithub size={14} /> Source</a>}
               </div>
             </div>

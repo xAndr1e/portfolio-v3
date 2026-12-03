@@ -13,7 +13,7 @@ export default function Page() {
     <>
       <Navbar />
       <main className="mx-auto max-w-page px-5 pt-24">
-        <Home /><Skills /><Experience /><Education /><Projects /><Certifications />
+        <Home /><Skills /><Experience /><Education /><Projects />
       </main>
       <Footer /><ChatbotPreview />
     </>
