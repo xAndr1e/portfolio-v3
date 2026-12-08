@@ -5,8 +5,8 @@ import { AiOutlineOpenAI } from "react-icons/ai";
 export const profile = {
   name: "Andrie", // PLACEHOLDER
   title: "Full-Stack Developer",
-  intro: "PLACEHOLDER: one or two sentences on what you build and how you approach it.",
-  build: "PLACEHOLDER: the kinds of applications and solutions you build.",
+  intro: "I build practical, user-focused web applications with clean interfaces, reliable functionality, and maintainable code.",
+  build: "I develop full-stack applications, from responsive frontends to backend APIs, database management, and system integrations.",
   resume: "/resume.pdf",
   github: "https://github.com/xAndr1e",
   linkedin: "https://www.linkedin.com/in/a-elbambuena/",
