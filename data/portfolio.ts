@@ -14,6 +14,8 @@ export const profile = {
   siteUrl: "https://dries-portfolio.vercel.app/",
 };
 
+export type Screenshot = { src: string; alt: string; caption?: string };
+
 // Add or remove technologies here; only list what you really know.
 export const skills: { name: string; icon: IconType }[] = [
   { name: "Next.js", icon: SiNextdotjs }, { name: "React", icon: SiReact },
@@ -56,13 +58,130 @@ export const education: TimelineEntry[] = [
   },
 ];
 
-export type Project = { name: string; description: string; image: string; tech: string[]; live?: string; repo?: string; featured?: boolean };
+export type Project = {
+  slug: string; // URL: /projects/<slug> (lowercase, hyphens, unique)
+  name: string;
+  description: string;
+  image: string; // card cover
+  tech: string[]; // chips on the card and the "Tech stack" section
+  live?: string;
+  repo?: string;
+  featured?: boolean;
+  role?: string;
+  year?: string;
+  status?: string;
+  screenshots: Screenshot[]; // empty = the cover image is shown alone
+  overview: string[]; // one string per paragraph
+  features: string[];
+};
 export const projects: Project[] = [
-  { name: "Supreme Student Council Management System", description: "An Academic web-based system for managing the operations and activities of the Supreme Student Council.", image: "/projects/ssc.png", tech: ["PHP", "JavaScript", "MySQL", "XAMPP"], live: "https://sdm.bcp-sms.com/", repo: "https://github.com/xAndr1e/ssc", featured: true },
-  { name: "SariSari Buddy", description: "A web-based system for managing the operations and activities of SariSari stores.", image: "/projects/sarisaribuddy.png", tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Supabase", "Vercel"], live: "", repo: "https://github.com/xAndr1e/sarisari-buddy", featured: true },
-  { name: "Coffee.Dev", description: "A web-based platform for coffee enthusiasts to share their experiences, reviews, and recommendations.", image: "/projects/coffee.dev.png", tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Supabase", "Vercel"], live: "https://coffee-dev-rho.vercel.app/", repo: "https://github.com/xAndr1e/coffee.dev", featured: true },
-  { name: "School Directress Management System", description: "An Academic web-based system for managing the operations and activities of the School Directress.", image: "/projects/sdm.png", tech: ["PHP", "JavaScript", "MySQL", "XAMPP"], live: "", repo: "https://github.com/xAndr1e/sms", featured: true }
+  {
+    slug: "supreme-student-council-system",
+    name: "Supreme Student Council Management System",
+    description:
+      "A web-based management system designed to streamline the administrative operations, activities, and organizational workflows of the Supreme Student Council.",
+    image: "/projects/ssc.png",
+    tech: ["PHP", "JavaScript", "MySQL", "XAMPP"],
+    live: "https://sdm.bcp-sms.com/",
+    repo: "https://github.com/xAndr1e/ssc",
+    featured: true,
+    screenshots: [],
+    overview: [
+      "The Supreme Student Council Management System (SSC) is an academic thesis project developed to digitize and streamline the administrative operations of the Supreme Student Council at Bestlink College of the Philippines Bulacan Campus.",
+      "The system provides a centralized platform for managing student council officers, organizational activities, announcements, documents, permits, and student concerns.",
+      "As the Lead Programmer, I was responsible for implementing the system's core functionalities, developing backend and frontend features, and coordinating with the Scrum Master to clarify business requirements.",
+    ],
+    features: [
+      "User Management – Manage system accounts, roles, and access permissions.",
+      "Officer Directory – Maintain student council officer records and organizational information.",
+      "Event Management – Organize and manage council events and activities.",
+      "Announcement Management – Publish and manage important announcements.",
+      "Task Management – Assign, organize, and monitor organizational tasks.",
+      "Document Management – Centralize and manage council-related documents.",
+      "Permit Requests – Handle and monitor submitted permit requests.",
+      "Student Concerns – Manage and track student-submitted concerns.",
+      "Duty Monitoring – Monitor officer duties and responsibilities.",
+      "Role-Based Access Control – Separate system access and functionality based on user roles.",
+    ],
+  },
+  {
+    slug: "sarisari-buddy",
+    name: "SariSari Buddy",
+    description:
+      "A web-based store management application designed to simplify product tracking, sales recording, and inventory management for small sari-sari store owners.",
+    image: "/projects/sarisaribuddy.png",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Supabase", "Vercel"],
+    live: "",
+    repo: "https://github.com/xAndr1e/sarisari-buddy",
+    featured: true,
+    screenshots: [],
+    overview: [
+      "SariSari Buddy is a personal software project designed to help small sari-sari store owners manage their daily store operations without relying on manual calculations and handwritten records.",
+      "The application focuses on making everyday transactions easier through a simple interface for recording sales, tracking products, and monitoring inventory.",
+      "The project is currently under development, with an emphasis on building a practical and accessible management tool for small business owners.",
+    ],
+    features: [
+      "Product Management – Add, update, and manage products with customizable prices and stock quantities.",
+      "Quick Sales Recording – Record transactions through an accessible product-based interface.",
+      "Automatic Stock Tracking – Automatically deduct product quantities when sales are recorded.",
+      "Daily Sales Summary – Review accumulated sales and transaction totals.",
+      "End-of-Day Summary – Close the day's transactions and review daily sales performance.",
+      "Custom Product Pricing – Support flexible pricing for products.",
+      "Inventory Monitoring – Keep track of available product quantities.",
+      "Simple User Interface – Provide an accessible and straightforward experience for store owners.",
+    ],
+  },
+  {
+    slug: "coffee-dev",
+    name: "Coffee.Dev",
+    description:
+      "A web-based platform concept for coffee enthusiasts to discover coffee experiences, share reviews, and explore community recommendations.",
+    image: "/projects/coffee.dev.png",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Supabase", "Vercel"],
+    live: "https://coffee-dev-rho.vercel.app/",
+    repo: "https://github.com/xAndr1e/coffee.dev",
+    featured: true,
+    screenshots: [],
+    overview: [
+      "Coffee.Dev is a web development project centered around creating a digital space for coffee enthusiasts to explore and share their coffee experiences.",
+      "The platform concept focuses on user engagement, coffee discovery, and community-driven recommendations through a modern and responsive web interface.",
+      "Built using Next.js and TypeScript, the project demonstrates my experience working with modern frontend technologies, reusable components, and responsive web design.",
+    ],
+    features: [
+      "Coffee Discovery – Explore coffee-related content and experiences.",
+      "Community Reviews – Share opinions and experiences about coffee.",
+      "Recommendations – Discover coffee recommendations from other enthusiasts.",
+      "Responsive Interface – Provide a consistent browsing experience across different screen sizes.",
+      "Reusable Components – Maintain a modular and maintainable frontend structure.",
+      "Modern Web Architecture – Utilize Next.js and TypeScript for application development.",
+    ],
+  },
+  {
+    slug: "school-directress-management-system",
+    name: "School Directress Management System",
+    description:
+      "An academic web-based management system developed to support the administrative operations and information management of a school directress.",
+    image: "/projects/sdm.png",
+    tech: ["PHP", "JavaScript", "MySQL", "XAMPP"],
+    live: "",
+    repo: "https://github.com/xAndr1e/sms",
+    featured: true,
+    screenshots: [],
+    overview: [
+      "The School Directress Management System is an academic software project developed to provide a centralized digital platform for supporting school administrative operations.",
+      "The project involved working with PHP, JavaScript, and MySQL to develop a web-based application and handle its backend functionality.",
+      "During development, I also worked on debugging and troubleshooting application issues by inspecting backend errors and browser network activity.",
+    ],
+    features: [
+      "Web-Based Management – Provide a centralized platform for school-related administrative operations.",
+      "Database Integration – Store and manage application data using MySQL.",
+      "Backend Processing – Handle server-side operations using PHP.",
+      "Interactive Interface – Implement client-side functionality using JavaScript.",
+      "Application Debugging – Identify and troubleshoot backend and network-related errors.",
+    ],
+  },
 ];
+
 export const FEATURED_COUNT = 4; // the rest sit behind "View all projects"
 
 export type Certification = { name: string; issuer: string; date: string; image: string; credentialId?: string; verifyUrl?: string };
