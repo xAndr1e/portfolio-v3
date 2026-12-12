@@ -161,12 +161,19 @@ export const projects: Project[] = [
     name: "School Directress Management System",
     description:
       "An academic web-based management system developed to support the administrative operations and information management of a school directress.",
-    image: "/projects/sdm.png",
+    image: "/projects/sdm/sdm.png",
     tech: ["PHP", "JavaScript", "MySQL", "XAMPP"],
     live: "",
     repo: "https://github.com/xAndr1e/sms",
     featured: true,
-    screenshots: [],
+    screenshots: [{src: "/projects/sdm/sdm1.png", alt: "School Directress Management System - Dashboard"}, 
+      {src: "/projects/sdm/sdm2.png", alt: "School Directress Management System - User Profile"}, 
+      {src: "/projects/sdm/sdm3.png", alt: "School Directress Management System - Department Management"}, 
+      {src: "/projects/sdm/sdm4.png", alt: "School Directress Management System - Approval and Decision"}, 
+      {src: "/projects/sdm/sdm5.png", alt: "School Directress Management System - Communications and Announcements"}, 
+      {src: "/projects/sdm/sdm6.png", alt: "School Directress Management System - Reports and Analytics"},
+      {src: "/projects/sdm/sdm7.png", alt: "School Directress Management System - Concern and Issue Tracking"}, 
+      {src: "/projects/sdm/sdm8.png", alt: "School Directress Management System - Student Monitoring"},],
     overview: [
       "The School Directress Management System is an academic software project developed to provide a centralized digital platform for supporting school administrative operations.",
       "The project involved working with PHP, JavaScript, and MySQL to develop a web-based application and handle its backend functionality.",
@@ -179,6 +186,15 @@ export const projects: Project[] = [
       "Interactive Interface – Implement client-side functionality using JavaScript.",
       "Application Debugging – Identify and troubleshoot backend and network-related errors.",
     ],
+  },
+  { slug: "personal-portfolio", 
+    name: "Personal Portfolio Version 1.0", 
+    description: "A web-based system for managing human resources in an organization.", 
+    image: "/projects/portfolio/portfolio.png", 
+    tech: ["Next.js", "TypeScript", "Tailwind CSS","Vercel"], 
+    screenshots: [], 
+    overview: ["PLACEHOLDER overview"], 
+    features: ["PLACEHOLDER features"]
   },
 ];
 
