@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 
-const links = [["home","Home"],["skills","Skills"],["experience","Work Experience"],["education","Education"],["projects","Projects"],["certifications","Certifications"]] as const;
+const links = [["home","Home"],["skills","Skills"],["experience","Work Experience"],["education","Education"],["projects","Projects"]] as const;
 
 export default function Navbar() {
   const pathname = usePathname();
